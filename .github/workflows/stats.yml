@@ -27,10 +27,30 @@ jobs:
           token: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
           fail_on_error: true
 
+      - name: Generate top languages card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&hide_title=true&layout=compact&langs_count=8&theme=omni
+          path: profile/top-langs.svg
+          token: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          github_token: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          outputs: |
+            profile/snake.svg?palette=github-dark
+
+      - name: Bust image cache in README
+        run: sed -i -E "s#(profile/[a-z-]+\.svg)(\?v=[0-9]+)?#?v=$(date +%s)#g" README.md
+
       - name: Commit card
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/*.svg
+          git add profile/*.svg README.md
           git commit -m "Update README stats" || exit 0
           git push
