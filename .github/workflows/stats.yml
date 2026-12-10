@@ -45,7 +45,7 @@ jobs:
             profile/snake.svg?palette=github-dark
 
       - name: Bust image cache in README
-        run: sed -i -E "s#(profile/[a-z-]+\.svg)(\?v=[0-9]+)?#?v=$(date +%s)#g" README.md
+        run: sed -i -E 's#(profile/[a-z-]+\.svg)(\?v=[0-9]+)?#\1?v='"$(date +%s)"'#g' README.md
 
       - name: Commit card
         run: |
