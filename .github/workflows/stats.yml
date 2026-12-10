@@ -17,14 +17,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Diagnose token
-        env:
-          T: ${{ secrets.STATS_TOKEN }}
-        run: |
-          echo "secret set: $([ -n "$T" ] && echo yes || echo no), length ${#T}"
-          curl -s -D - -o /dev/null -H "Authorization: bearer $T" https://api.github.com/user | grep -iE "^(HTTP|x-oauth-scopes|x-accepted)"
-          curl -s -H "Authorization: bearer $T" -X POST https://api.github.com/graphql -d '{"query":"{viewer{login pullRequests{totalCount} issues{totalCount}}}"}'; echo
-
       - name: Generate stats card
         uses: stats-organization/github-readme-stats-action@v2
         with:
