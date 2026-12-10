@@ -21,7 +21,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&hide_title=true&count_private=true&include_all_commits=true&show_icons=true&theme=omni
+          options: username=${{ github.repository_owner }}&hide_title=true&count_private=true&include_all_commits=true&show_icons=true&hide_rank=true&hide=contribs&theme=omni
           path: profile/stats.svg
           # Optional: add a PAT (scopes repo, read:user) as secret STATS_TOKEN to include private contributions.
           token: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
